@@ -19,3 +19,30 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+-------------------------------------------------------------------------------
+SCOPE OF THIS LICENSE
+
+The MIT License above applies ONLY to original code and content written by
+Abhay Kapatia in this repository.
+
+It does NOT apply to the following, which remain under their own licences:
+
+1. The original portfolio design, layout and code by Moncy Yohannan
+   (https://www.moncy.dev), used under his Personal Portfolio License. That
+   licence restricts redistribution and commercial use of the design and all
+   of its 3D assets, including:
+     - public/models/workstation.enc
+     - public/models/char_enviorment.hdr
+   You may not reuse these without permission from the original author.
+
+2. public/models/Male_Adult_17.glb, from the Microsoft Rocketbox avatar
+   library, licensed under the MIT License by Microsoft (licence text is
+   embedded in the file).
+
+3. public/draco/, the Draco decoder by Google, licensed under the
+   Apache License 2.0.
+
+If you want to build your own portfolio from this project, please use your
+own 3D assets and design, or obtain permission from the original author.
