@@ -1,0 +1,167 @@
+.header {
+  display: flex;
+  max-width: var(--cMaxWidth);
+  width: var(--cWidth);
+  justify-content: space-between;
+  padding: 20px 0px;
+  margin-bottom: -100px;
+  box-sizing: border-box;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  z-index: 9999;
+}
+.navbar-title {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+@media only screen and (min-width: 500px) {
+  .header {
+    padding: 20px 0px;
+  }
+  .navbar-title {
+    font-size: 16px;
+  }
+}
+@media only screen and (min-width: 1200px) {
+  .header {
+    padding: 35px 0px;
+  }
+  .navbar-title {
+    font-size: 18px;
+  }
+}
+
+/* --- Side link rail (right edge, vertically centred) ------------------- */
+.side-nav {
+  position: fixed;
+  top: 50%;
+  right: max(4px, calc((100vw - min(var(--cWidth), var(--cMaxWidth))) / 2 - 34px));
+  transform: translateY(-50%);
+  z-index: 9999;
+  transition: opacity 0.4s ease;
+}
+.side-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+.side-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #6f687c;
+  transition: color 0.3s ease;
+}
+.side-nav-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+.side-nav a i {
+  width: 1px;
+  height: 14px;
+  background: currentColor;
+  opacity: 0.5;
+  transition: height 0.35s ease, opacity 0.35s ease, background 0.35s ease;
+}
+.side-nav a:hover {
+  color: #eae5ec;
+}
+.side-nav a.is-active {
+  color: var(--accentColor);
+}
+.side-nav a.is-active i {
+  height: 34px;
+  opacity: 1;
+  background: var(--cyan);
+}
+/* Scene dots between ABOUT and WORK: What I Do, Terminal, Experience. */
+.side-nav-dots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.side-nav .side-nav-dots a {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  justify-content: center;
+}
+.side-nav-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+  transition: transform 0.35s ease, opacity 0.35s ease, background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.side-nav .side-nav-dots a:hover .side-nav-dot {
+  opacity: 0.9;
+}
+.side-nav .side-nav-dots a.is-active .side-nav-dot {
+  background: var(--accentColor);
+  opacity: 1;
+  transform: scale(1.4);
+  box-shadow: 0 0 6px 1px rgba(194, 164, 255, 0.75),
+    0 0 14px 3px rgba(194, 164, 255, 0.35);
+}
+/* Name of the dot's section, on hover / keyboard focus. */
+.side-nav-dots a::after {
+  content: attr(data-label);
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translate(4px, -50%);
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: rgba(11, 8, 12, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #eae5ec;
+  font-size: 11px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.side-nav-dots a:hover::after,
+.side-nav-dots a:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+.side-nav a:focus-visible {
+  outline: 1px solid var(--accentColor);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* On phones the terminal fills the screen: step aside there. */
+@media only screen and (max-width: 1024px), (max-aspect-ratio: 11/10) {
+  body.terminal-mode .side-nav {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media only screen and (min-width: 1200px) {
+  .side-nav-label {
+    font-size: 12px;
+  }
+  .side-nav ul {
+    gap: 32px;
+  }
+}

@@ -1,0 +1,206 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
+
+:root {
+  font-family: "Geist", sans-serif;
+
+  font-optical-sizing: auto;
+  font-style: normal;
+  line-height: 1.5;
+  scroll-behavior: smooth;
+  color-scheme: light dark;
+  color: #eae5ec;
+  background-color: var(--backgroundColor);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  --accentColor: #c2a4ff;
+  --backgroundColor: #0b080c;
+  --vh: 100vh;
+  --vh: 100svh;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Geist", sans-serif;
+}
+body {
+  overflow: hidden;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+a:hover {
+  color: var(--accentColor);
+}
+main {
+  opacity: 1;
+  transition: 0.3s;
+}
+.main-active {
+  opacity: 0;
+  animation: fadeIn 1s 1;
+  animation-fill-mode: forwards;
+}
+@keyframes fadeIn {
+  100% {
+    opacity: 1;
+  }
+}
+body {
+  margin: 0;
+  height: auto;
+  background-color: #000;
+  flex-grow: 1;
+  --cWidth: calc(100% - 30px);
+  --cMaxWidth: 1920px;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+.main-body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+.container-main {
+  width: 100%;
+  margin: auto;
+  position: relative;
+}
+.container1 {
+  width: var(--cWidth);
+  height: var(--vh);
+  margin: auto;
+  position: relative;
+}
+.split-line {
+  overflow: hidden;
+}
+.split-h2 {
+  overflow: hidden;
+  display: flex;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+
+
+
+@media screen and (min-width: 768px) {
+  body {
+    --cWidth: 94%;
+  }
+}
+
+
+/* ------------------------------------------------------------------------ */
+/* 3D experience stage                                                       */
+/* ------------------------------------------------------------------------ */
+:root {
+  --cyan: #7ee7ff;
+}
+.stage {
+  position: fixed;
+  inset: 0;
+  height: var(--vh);
+  z-index: 10;
+  pointer-events: none;
+  /* clip, not hidden: an overflow:hidden box can still be scrolled by the
+     browser (focus, typing, find-in-page, the mobile keyboard), which shifted
+     the whole stage and left the monitor / terminal area black. */
+  overflow: hidden;
+  overflow: clip;
+  will-change: transform;
+}
+.stage-overlays {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.experience {
+  position: relative;
+  /* 750vh of scenes + 1 viewport + 120vh terminal "hold" (GsapScroll.ts) */
+  height: 970vh;
+}
+.screen-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.stage-anchor {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+.terminal-hint {
+  position: absolute;
+  right: 3%;
+  bottom: 16px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: #b3abc0;
+  background: rgba(11, 8, 12, 0.85);
+  white-space: nowrap;
+  visibility: hidden;
+}
+.icons-section,
+.nav-fade {
+  transition: opacity 0.4s ease;
+}
+body.terminal-mode .icons-section {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+@media screen and (max-width: 1024px), (max-aspect-ratio: 11/10) {
+  .experience {
+    height: 1020vh;
+    height: 1020svh;
+  }
+  .terminal-hint {
+    display: none;
+  }
+}
+
+/* WebGL unavailable / model failed: overlays still work, terminal is flat. */
+.no-webgl .stage {
+  background: radial-gradient(60% 50% at 50% 60%, #1b1230, var(--backgroundColor));
+}
+.no-webgl .screen-clip {
+  clip-path: none !important;
+}
+.no-webgl .screen-terminal {
+  width: auto !important;
+  height: auto !important;
+  inset: 90px 4vw 50px;
+  transform: none !important;
+  opacity: 1 !important;
+}
+body.no-webgl:not(.terminal-mode) .screen-terminal {
+  visibility: hidden !important;
+}
+body.no-webgl.terminal-mode .screen-terminal {
+  visibility: visible !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

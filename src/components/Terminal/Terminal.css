@@ -1,0 +1,159 @@
+/* The element is positioned every frame by screenProjector.ts. */
+.screen-terminal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 683px;
+  transform-origin: 0 0;
+  visibility: hidden;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+.terminal {
+  --t-bg: #07060a;
+  --t-fg: #d9d4e6;
+  --t-muted: #8a8399;
+  --t-accent: #7ee7ff;
+  --t-violet: #c2a4ff;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(126, 231, 255, 0.06), transparent 60%),
+    var(--t-bg);
+  color: var(--t-fg);
+  font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: clamp(12px, 1.12vw, 16px);
+  line-height: 1.55;
+  user-select: text;
+  -webkit-user-select: text;
+  pointer-events: none;
+  /* Never scrollable itself: only .terminal-output scrolls (see .stage). */
+  overflow: hidden;
+  overflow: clip;
+}
+.terminal.is-active {
+  pointer-events: auto;
+  cursor: text;
+}
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0.7em 1.2em;
+  font-size: 0.8em;
+  color: var(--t-muted);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+.terminal-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2b2733;
+}
+.terminal-output {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* At its top / bottom the wheel carries on to the page (never trapped). */
+  overscroll-behavior-y: auto;
+  padding: 1em 1.4em 1.2em;
+  scrollbar-width: thin;
+  scrollbar-color: #2b2733 transparent;
+}
+.terminal-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 1.55em;
+}
+.t-prompt {
+  color: var(--t-accent);
+  white-space: nowrap;
+}
+.t-heading {
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.t-accent {
+  color: var(--t-violet);
+}
+.t-muted {
+  color: var(--t-muted);
+}
+.t-ok {
+  color: #9be8b4;
+}
+.t-error {
+  color: #ff8fa3;
+}
+.t-link {
+  color: var(--t-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.t-cmd {
+  font: inherit;
+  color: var(--t-accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  white-space: pre;
+}
+.t-cmd:hover,
+.t-link:hover {
+  color: #fff;
+}
+.terminal-input-row {
+  display: flex;
+  gap: 1ch;
+  align-items: baseline;
+}
+.terminal-input-row input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  outline: none;
+  padding: 0;
+  caret-color: var(--t-accent);
+}
+.terminal-quick {
+  display: none;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  overflow-x: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+.terminal-quick button {
+  font: inherit;
+  font-size: 13px;
+  color: var(--t-fg);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+@media (pointer: coarse), (max-width: 900px) {
+  .terminal {
+    font-size: 13px;
+  }
+  .terminal-input-row input {
+    font-size: 16px; /* prevents iOS zoom on focus */
+  }
+  .terminal-quick {
+    display: flex;
+  }
+}
